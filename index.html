@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhasachange | Multilingual Language Translator</title>
+
+  <!-- Google Fonts: Inter for UI & Noto Sans Devanagari for crisp Nepali/Hindi Unicode rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Responsive Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand" aria-label="Bhasachange Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8l6 6" />
+            <path d="M4 14l6-6 2-3" />
+            <path d="M2 5h12" />
+            <path d="M7 2h1" />
+            <path d="M22 22l-5-10-5 10" />
+            <path d="M14 18h6" />
+          </svg>
+        </span>
+        <span class="brand-text">Bhasachange</span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Application utilities">
+        <button
+          id="historyToggleBtn"
+          class="nav-btn"
+          type="button"
+          title="View translation history"
+          aria-label="View translation history"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M12 7v5l4 2" />
+          </svg>
+          <span class="nav-btn-label">History</span>
+          <span id="historyCount" class="badge">0</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          class="nav-btn icon-only"
+          type="button"
+          title="Toggle dark or light mode"
+          aria-label="Toggle dark or light mode"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Translator Section -->
+  <main class="main-wrapper">
+    <section class="translator-card" aria-labelledby="appTitle">
+      <div class="card-header">
+        <h1 id="appTitle">Multilingual Language Translator</h1>
+        <p class="subtitle">Translate English, Nepali and Hindi instantly.</p>
+      </div>
+
+      <!-- Language Selector Bar -->
+      <div class="language-bar">
+        <div class="lang-select-group">
+          <div class="label-row">
+            <label for="sourceLang">From</label>
+            <span id="detectedLangBadge" class="detected-badge hidden"></span>
+          </div>
+          <div class="select-wrapper">
+            <select id="sourceLang" aria-label="Source language">
+              <option value="auto">Auto Detect</option>
+              <option value="en" selected>English</option>
+              <option value="ne">Nepali (नेपाली)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          id="swapBtn"
+          class="swap-btn"
+          type="button"
+          title="Swap languages"
+          aria-label="Swap source and target languages"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m17 2 4 4-4 4" />
+            <path d="M3 6h18" />
+            <path d="m7 22-4-4 4-4" />
+            <path d="M21 18H3" />
+          </svg>
+        </button>
+
+        <div class="lang-select-group">
+          <div class="label-row">
+            <label for="targetLang">To</label>
+          </div>
+          <div class="select-wrapper">
+            <select id="targetLang" aria-label="Target language">
+              <option value="en">English</option>
+              <option value="ne" selected>Nepali (नेपाली)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input and Output Text Panels -->
+      <div class="translator-grid">
+        <!-- Source Text Panel -->
+        <div class="text-panel">
+          <textarea
+            id="sourceText"
+            placeholder="Enter text in English, नेपाली, or हिन्दी..."
+            maxlength="2500"
+            spellcheck="true"
+            aria-label="Source text to translate"
+          ></textarea>
+
+          <div class="panel-footer">
+            <div class="panel-tools">
+              <button
+                id="speakSourceBtn"
+                class="tool-btn"
+                type="button"
+                title="Listen to source text"
+                aria-label="Listen to source text"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <span>Listen</span>
+              </button>
+
+              <button
+                id="clearBtn"
+                class="tool-btn"
+                type="button"
+                title="Clear text"
+                aria-label="Clear both text areas"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18" />
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                </svg>
+                <span>Clear</span>
+              </button>
+            </div>
+
+            <span id="charCount" class="char-counter">0 / 2500</span>
+          </div>
+        </div>
+
+        <!-- Target Text Panel -->
+        <div class="text-panel output-panel">
+          <!-- Loading Animation Overlay -->
+          <div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <span>Translating...</span>
+          </div>
+
+          <textarea
+            id="targetText"
+            placeholder="Translation will appear here..."
+            readonly
+            aria-label="Translated text"
+          ></textarea>
+
+          <div class="panel-footer">
+            <div class="panel-tools">
+              <button
+                id="speakTargetBtn"
+                class="tool-btn"
+                type="button"
+                title="Listen to translation"
+                aria-label="Listen to translated text"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <span>Listen</span>
+              </button>
+
+              <button
+                id="copyBtn"
+                class="tool-btn"
+                type="button"
+                title="Copy translation"
+                aria-label="Copy translation to clipboard"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <span>Copy Translation</span>
+              </button>
+            </div>
+
+            <span id="outputCharCount" class="char-counter">0 chars</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error / Status Message -->
+      <div id="statusMessage" class="status-message hidden" role="alert"></div>
+
+      <!-- Primary Action Bar -->
+      <div class="action-bar">
+        <p class="shortcut-hint">
+          Tip: Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to translate
+        </p>
+
+        <button id="translateBtn" class="translate-btn" type="button">
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
+          <span class="btn-label">Translate</span>
+          <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Translation History Modal -->
+  <div id="historyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div id="historyBackdrop" class="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="historyModalTitle">Translation History</h2>
+        <div class="modal-header-actions">
+          <button id="clearHistoryBtn" class="text-danger-btn" type="button">Clear All</button>
+          <button id="closeHistoryBtn" class="close-modal-btn" type="button" aria-label="Close history">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="historyList" class="modal-body">
+        <!-- Populated dynamically via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Professional Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p><strong>Bhasachange</strong> — Supporting English, नेपाली &amp; हिन्दी</p>
+      <p class="footer-sub">Powered by MyMemory Translation API &amp; Browser SpeechSynthesis</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
